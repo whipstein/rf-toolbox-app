@@ -1,0 +1,53 @@
+{
+    "$schema": "https://schema.tauri.app/config/2",
+    "productName": "rf-toolbox-app",
+    "version": "0.1.0",
+    "identifier": "com.rf-toolbox-app.app",
+    "build": {
+        "beforeDevCommand": "pnpm dev",
+        "devUrl": "http://localhost:1420",
+        "beforeBuildCommand": "pnpm build",
+        "frontendDist": "../src"
+    },
+    "app": {
+        "macOSPrivateApi": true,
+        "withGlobalTauri": true,
+        "windows": [
+            {
+                "title": "rf-toolbox-app",
+                "width": 300,
+                "height": 300,
+                "devtools": true
+            }
+        ],
+        "security": {
+            "csp": null
+        }
+    },
+    "bundle": {
+        "active": true,
+        "targets": "all",
+        "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+        "macOS": {
+            "signingIdentity": "09C4CBC1C8F162D7D105FEE893F098801F24C613",
+            "entitlements": "./Entitlements.plist",
+            "dmg": {
+                "appPosition": {
+                    "x": 180,
+                    "y": 170
+                },
+                "applicationFolderPosition": {
+                    "x": 480,
+                    "y": 170
+                },
+                "windowSize": {
+                    "height": 400,
+                    "width": 660
+                }
+            },
+            "files": {},
+            "hardenedRuntime": true,
+            "minimumSystemVersion": "10.13"
+        }
+    }
+}
